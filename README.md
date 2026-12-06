@@ -8,7 +8,7 @@ Aklıma bu geldi: Bugün Reddit'te bir aile, Tayland'da tuttukları her fotoğra
 
 ## Ben nasıl kullanıyorum?
 
-1. Ben bu klasörde `python3 -m http.server 8000` çalıştırıyorum. Sonra `http://localhost:8000` açıyorum.
+1. Ben `index.html` dosyasına çift tıklıyorum; sayfa tarayıcıda açılıyor, sunucu gerekmiyor.
 2. Ben **Önce** kutusuna orijinal fotoğrafı, **Sonra** kutusuna düzenlenmiş fotoğrafı koyuyorum. "Resim seç" ile ya da sürükleyip bırakarak.
 3. Ben bir yüze ya da cilde tıklıyorum. Aynı yer iki resimde de ölçülüyor. En fazla 6 nokta koyabiliyorum; × ile siliyorum.
 4. Ben her nokta için iki renk kutusunu yan yana, **ΔE** farkını ve "kaç birim açılmış, yüzde kaç solmuş" yazısını görüyorum.
@@ -19,6 +19,7 @@ Ben "Örnek koy" ile hemen deneyebiliyorum. **Örnek resim uydurma**: dört yuva
 
 ## Ben içeride ne yaptım?
 
+- **Tek dosya:** `index.html` her şeyin içine gömülü olduğu tek bir dosya, çift tıklayınca açılsın diye (tarayıcılar dosyadan açılan sayfada ayrı JavaScript modül dosyasını yüklemiyor). Sayfanın iskeleti `sayfa.html`'de, stiller `style.css`'te, kod `core.mjs` ve `app.mjs`'te; `node yap.mjs` bunları birleştirip `index.html`'i üretiyor. Kaynaklardan birini değiştirirsem `node yap.mjs`'i yeniden çalıştırıyorum.
 Ben her pikseli önce **CIELAB** renk uzayına çevirdim. Bu uzayda **L** açıklık (0 siyah, 100 beyaz), **a** ve **b** de rengin kendisi. RGB'de iki sayı arasındaki fark gözün gördüğü farka benzemiyor, Lab'de daha çok benziyor.
 
 İki rengin farkını **CIEDE2000 (ΔE)** formülüyle hesapladım. Bu, renk biliminde "insan gözü bu iki rengi ne kadar farklı görür" sorusunun standart cevabı. Ben şöyle yorumluyorum: 2'nin altı gözle fark edilmez, 2–5 dikkatle bakınca görülür, 5–10 açıkça farklı, 10'un üstü bambaşka bir renk.

@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
 <html lang="tr">
 <head>
   <meta charset="utf-8">
@@ -6,7 +7,83 @@
   <title>Ton Farkı</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+:root {
+  --ink: #0d0709; --ink2: #1a0d10; --border: #3a1a1e; --cream: #fff1d2;
+  --gold: #ffcf3a; --red: #c8322b; --teal: #5fd7ff; --green: #5fcf7a; --orange: #ff8a3d;
+  --soft: #c9b9a0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--cream); font-family: Rubik, system-ui, sans-serif; }
+header { padding: 22px 28px 8px; }
+h1 { margin: 0; font-size: 30px; font-weight: 800; color: var(--gold); }
+header p { margin: 6px 0 0; color: var(--soft); }
+main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; padding: 14px 28px 28px; }
+.resimler, .sonuc { min-width: 0; }
+.ust { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+button, .dosya {
+  font: inherit; font-weight: 600; background: var(--gold); color: var(--ink); border: 0; border-radius: 10px;
+  padding: 8px 14px; cursor: pointer;
+}
+button.ikinci { background: var(--ink2); color: var(--cream); border: 1px solid var(--border); }
+button:hover, .dosya:hover { filter: brightness(1.1); }
+.yaricap { display: flex; align-items: center; gap: 8px; color: var(--soft); font-size: 14px; }
+.yaricap span { white-space: nowrap; }
+input[type=range], input[type=checkbox] { accent-color: var(--gold); }
+.ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+figure { margin: 0; background: var(--ink2); border: 1px solid var(--border); border-radius: 14px; padding: 10px; min-width: 0; }
+figcaption { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+figcaption span { color: var(--soft); font-size: 14px; flex: 1; }
+.dosya { padding: 5px 10px; font-size: 13px; background: var(--teal); }
+.dosya input { display: none; }
+.tuval { position: relative; min-height: 180px; border-radius: 10px; overflow: hidden; background: #000; display: grid; place-items: center; }
+.tuval.surukle { outline: 3px dashed var(--gold); }
+.tuval canvas { width: 100%; height: auto; display: block; cursor: crosshair; grid-area: 1 / 1; }
+.tuval canvas[hidden] { display: none; }
+.bos { grid-area: 1 / 1; color: var(--soft); font-size: 14px; text-align: center; padding: 20px; pointer-events: none; }
+.uyari { background: #3a2410; border: 1px solid var(--orange); color: var(--orange); border-radius: 10px; padding: 8px 12px; margin: 10px 0 0; }
+.harita-dugme { display: block; margin-top: 10px; color: var(--soft); font-size: 14px; }
+.lejant-satir { display: block; font-size: 13px; margin: 4px 0 0 24px; }
+.lejant-satir b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 4px 0 6px; }
+.lejant-satir b:first-child { margin-left: 0; }
+.not { color: var(--soft); font-size: 13px; margin: 6px 0 0; }
+
+.kart { background: var(--ink2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; min-width: 0; }
+.kart h2 { margin: 0 0 10px; font-size: 18px; color: var(--gold); }
+.sessiz { color: var(--soft); margin: 0; font-size: 14px; }
+details summary { cursor: pointer; font-weight: 600; color: var(--gold); }
+details p { color: var(--soft); font-size: 14px; }
+
+.buyuk { font-size: 26px; font-weight: 800; }
+.cubuk { height: 10px; background: #000; border-radius: 6px; overflow: hidden; display: flex; margin: 8px 0 4px; }
+.cubuk i { display: block; height: 100%; }
+.cubuk .acik { background: var(--gold); }
+.cubuk .koyu { background: var(--teal); }
+.lejant { font-size: 13px; color: var(--soft); display: flex; gap: 14px; flex-wrap: wrap; }
+.lejant b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; }
+
+#noktalar { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+#noktalar li { border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
+.no { width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--ink); font-weight: 800; display: grid; place-items: center; font-size: 14px; }
+.ornekler { display: flex; align-items: center; gap: 6px; }
+.renk { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #0006; }
+.ok { color: var(--soft); }
+.bilgi { grid-column: 1 / -1; font-size: 14px; }
+.bilgi .yazi { font-weight: 600; }
+.ayni { color: var(--green); } .az { color: var(--teal); } .cok { color: var(--orange); } .asiri { color: var(--red); }
+.etiket { font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #000; white-space: nowrap; }
+.sayilar { color: var(--soft); font-size: 13px; margin-top: 4px; }
+.sil { background: none; color: var(--soft); padding: 2px 6px; font-size: 18px; }
+
+@media (max-width: 900px) {
+  header { padding: 18px 16px 4px; }
+  main { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 24px; }
+}
+@media (max-width: 520px) {
+  .ikili { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 26px; }
+}
+</style>
 </head>
 <body>
   <header>
@@ -61,6 +138,400 @@
     </section>
   </main>
 
-  <script type="module" src="app.mjs"></script>
+  <script type="module">
+// ---- core.mjs ----
+const __core = (() => {
+// Ton Farkı: renk hesapları. Ekrandan bağımsız, testle sınanabilir.
+
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const rad = d => d * Math.PI / 180;
+const deg = r => r * 180 / Math.PI;
+const tr1 = x => x.toFixed(1).replace('.', ',');
+
+// --- sRGB <-> CIELAB (D65) ---
+const toLin = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+const toSrgb = c => 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+const WHITE = [0.95047, 1, 1.08883];
+const f = t => t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116;
+const fInv = t => t ** 3 > 216 / 24389 ? t ** 3 : (116 * t - 16) / (24389 / 27);
+
+function rgbToLab([r, g, b]) {
+  const R = toLin(r), G = toLin(g), B = toLin(b);
+  const X = 0.4124564 * R + 0.3575761 * G + 0.1804375 * B;
+  const Y = 0.2126729 * R + 0.7151522 * G + 0.0721750 * B;
+  const Z = 0.0193339 * R + 0.1191920 * G + 0.9503041 * B;
+  const fx = f(X / WHITE[0]), fy = f(Y / WHITE[1]), fz = f(Z / WHITE[2]);
+  return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+}
+
+function labToRgb([L, a, b]) {
+  const fy = (L + 16) / 116, fx = fy + a / 500, fz = fy - b / 200;
+  const X = fInv(fx) * WHITE[0], Y = fInv(fy) * WHITE[1], Z = fInv(fz) * WHITE[2];
+  const R = 3.2404542 * X - 1.5371385 * Y - 0.4985314 * Z;
+  const G = -0.9692660 * X + 1.8760108 * Y + 0.0415560 * Z;
+  const B = 0.0556434 * X - 0.2040259 * Y + 1.0572252 * Z;
+  return [R, G, B].map(c => Math.round(clamp(toSrgb(clamp(c, 0, 1)), 0, 255)));
+}
+
+// --- CIEDE2000 renk farkı (Sharma, Wu, Dalal 2005) ---
+function deltaE2000([L1, a1, b1], [L2, a2, b2]) {
+  const C1 = Math.hypot(a1, b1), C2 = Math.hypot(a2, b2);
+  const Cm = (C1 + C2) / 2;
+  const G = 0.5 * (1 - Math.sqrt(Cm ** 7 / (Cm ** 7 + 25 ** 7)));
+  const ap1 = (1 + G) * a1, ap2 = (1 + G) * a2;
+  const Cp1 = Math.hypot(ap1, b1), Cp2 = Math.hypot(ap2, b2);
+  const hue = (b, a) => { if (b === 0 && a === 0) return 0; const h = deg(Math.atan2(b, a)); return h < 0 ? h + 360 : h; };
+  const hp1 = hue(b1, ap1), hp2 = hue(b2, ap2);
+
+  const dL = L2 - L1, dC = Cp2 - Cp1;
+  let dh = 0;
+  if (Cp1 * Cp2 !== 0) { dh = hp2 - hp1; if (dh > 180) dh -= 360; else if (dh < -180) dh += 360; }
+  const dH = 2 * Math.sqrt(Cp1 * Cp2) * Math.sin(rad(dh / 2));
+
+  const Lm = (L1 + L2) / 2, Cpm = (Cp1 + Cp2) / 2;
+  let hm = hp1 + hp2;
+  if (Cp1 * Cp2 !== 0) {
+    if (Math.abs(hp1 - hp2) <= 180) hm /= 2;
+    else hm = hp1 + hp2 < 360 ? (hm + 360) / 2 : (hm - 360) / 2;
+  }
+  const T = 1 - 0.17 * Math.cos(rad(hm - 30)) + 0.24 * Math.cos(rad(2 * hm))
+    + 0.32 * Math.cos(rad(3 * hm + 6)) - 0.20 * Math.cos(rad(4 * hm - 63));
+  const dTheta = 30 * Math.exp(-(((hm - 275) / 25) ** 2));
+  const RC = 2 * Math.sqrt(Cpm ** 7 / (Cpm ** 7 + 25 ** 7));
+  const SL = 1 + 0.015 * (Lm - 50) ** 2 / Math.sqrt(20 + (Lm - 50) ** 2);
+  const SC = 1 + 0.045 * Cpm, SH = 1 + 0.015 * Cpm * T;
+  const RT = -Math.sin(rad(2 * dTheta)) * RC;
+  return Math.sqrt((dL / SL) ** 2 + (dC / SC) ** 2 + (dH / SH) ** 2 + RT * (dC / SC) * (dH / SH));
+}
+
+// --- Bireysel tipoloji açısı (ITA°): cilt renginin açıklık ölçüsü ---
+const ITA_GROUPS = [
+  { min: 55, ad: 'çok açık' },
+  { min: 41, ad: 'açık' },
+  { min: 28, ad: 'orta' },
+  { min: 10, ad: 'buğday' },
+  { min: -30, ad: 'esmer' },
+  { min: -Infinity, ad: 'koyu' },
+];
+const ita = ([L, , b]) => deg(Math.atan2(L - 50, b));
+const itaGroup = lab => ITA_GROUPS.findIndex(g => ita(lab) > g.min);
+
+// Ten açısı sadece cilde benzeyen renklerde anlamlı: sarı-kırmızı arası ton, biraz renk.
+// Mavi gökyüzü ya da gri duvar için "koyu → çok açık" gibi saçma bir sonuç vermesin.
+function skinLike([, a, b]) {
+  const h = deg(Math.atan2(b, a));
+  return Math.hypot(a, b) >= 6 && h >= 15 && h <= 100;
+}
+
+// --- Bir noktanın çevresindeki ortalama renk ---
+// data: RGBA dizisi, (x, y): piksel, r: yarıçap (kare kutu)
+function averageLab(data, w, h, x, y, r = 6) {
+  let L = 0, A = 0, B = 0, n = 0;
+  const x0 = clamp(Math.round(x) - r, 0, w - 1), x1 = clamp(Math.round(x) + r, 0, w - 1);
+  const y0 = clamp(Math.round(y) - r, 0, h - 1), y1 = clamp(Math.round(y) + r, 0, h - 1);
+  for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) {
+    const k = (j * w + i) * 4;
+    if (data[k + 3] < 128) continue;
+    const lab = rgbToLab([data[k], data[k + 1], data[k + 2]]);
+    L += lab[0]; A += lab[1]; B += lab[2]; n++;
+  }
+  return n ? [L / n, A / n, B / n] : null;
+}
+
+// --- İki rengi karşılaştır ---
+function compare(before, after) {
+  const dE = deltaE2000(before, after);
+  const dL = after[0] - before[0];
+  const C0 = Math.hypot(before[1], before[2]), C1 = Math.hypot(after[1], after[2]);
+  const dC = C1 - C0;
+  const g0 = itaGroup(before), g1 = itaGroup(after);
+  let seviye, yazi;
+  if (dE < 2) { seviye = 'ayni'; yazi = 'Gözle fark edilmez'; }
+  else if (dE < 5) { seviye = 'az'; yazi = 'Dikkatle bakınca görülür'; }
+  else if (dE < 10) { seviye = 'cok'; yazi = 'Açıkça farklı'; }
+  else { seviye = 'asiri'; yazi = 'Bambaşka bir renk'; }
+  const yonler = [];
+  if (dL >= 3) yonler.push(`${tr1(dL)} birim açılmış`);
+  if (dL <= -3) yonler.push(`${tr1(-dL)} birim koyulaşmış`);
+  if (C0 > 0 && dC / C0 <= -0.15) yonler.push(`rengi %${Math.round(-dC / C0 * 100)} solmuş`);
+  if (C0 > 0 && dC / C0 >= 0.15) yonler.push(`rengi %${Math.round(dC / C0 * 100)} doymuş`);
+  return {
+    dE, dL, dC, seviye, yazi, yonler,
+    itaOnce: ita(before), itaSonra: ita(after),
+    grupOnce: ITA_GROUPS[g0].ad, grupSonra: ITA_GROUPS[g1].ad,
+    grupKaydi: g0 - g1,              // artı: daha açık gruba geçmiş
+    ten: skinLike(before) && skinLike(after),
+  };
+}
+
+// --- Bütün resmin açıklık farkı ---
+// İki resim aynı boyutta olmalı. Her piksel için L farkını döndürür.
+function lightnessDiff(a, b, w, h, esik = 5) {
+  const dL = new Float32Array(w * h);
+  let toplam = 0, n = 0, acik = 0, koyu = 0;
+  for (let p = 0; p < w * h; p++) {
+    const k = p * 4;
+    if (a[k + 3] < 128 || b[k + 3] < 128) continue;
+    const d = rgbToLab([b[k], b[k + 1], b[k + 2]])[0] - rgbToLab([a[k], a[k + 1], a[k + 2]])[0];
+    dL[p] = d; toplam += d; n++;
+    if (d >= esik) acik++; else if (d <= -esik) koyu++;
+  }
+  return { dL, ortalama: n ? toplam / n : 0, acikOran: n ? acik / n : 0, koyuOran: n ? koyu / n : 0 };
+}
+
+// --- "Beyazlatma" filtresi: örnek düzenlenmiş resmi üretmek için ---
+function bleach(rgb, guc = 0.5) {
+  const [L, a, b] = rgbToLab(rgb);
+  return labToRgb([L + guc * (96 - L) * 0.7, a * (1 - guc * 0.6), b * (1 - guc * 0.7)]);
+}
+
+// --- Uydurma örnek: dört yuvarlak "yüz" ---
+const SAMPLE_FACES = [
+  { x: 0.2, y: 0.42, r: 0.13, renk: [224, 172, 138] },
+  { x: 0.43, y: 0.36, r: 0.15, renk: [176, 118, 82] },
+  { x: 0.66, y: 0.42, r: 0.13, renk: [141, 85, 54] },
+  { x: 0.84, y: 0.58, r: 0.09, renk: [198, 140, 100] },
+];
+
+// Örnek resmi çizer. duzenli=true ise yüzler beyazlatılmış, arka plan biraz parlatılmış olur.
+function sampleImage(w, h, duzenli = false) {
+  const data = new Uint8ClampedArray(w * h * 4);
+  const bg = (x, y) => [70 + 60 * y, 120 + 50 * x, 150 - 30 * y].map(Math.round);
+  const yuzler = SAMPLE_FACES.map(s => ({ ...s, renk: duzenli ? bleach(s.renk, 0.55) : s.renk }));
+  const m = Math.min(w, h);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const x = i / w, y = j / h;
+    let c = bg(x, y);
+    if (duzenli) c = c.map(v => Math.min(255, Math.round(v * 1.04 + 4)));
+    for (const s of yuzler) {
+      const dx = (i - s.x * w) / m, dy = (j - s.y * h) / m;
+      const d = Math.hypot(dx, dy);
+      if (d < s.r) {
+        // Gözler: koyu küçük noktalar
+        const goz = [-0.4, 0.4].some(o => Math.hypot(dx - o * s.r, dy + 0.2 * s.r) < s.r * 0.09);
+        c = goz ? [40, 30, 28] : s.renk.map(v => Math.round(v * (1 - 0.18 * (d / s.r) ** 2)));
+      } else if (d < s.r + 0.05 && dy > s.r * 0.55) {
+        c = [190, 70, 60];  // omuz (kıyafet değişmiyor)
+      }
+    }
+    const k = (j * w + i) * 4;
+    data[k] = c[0]; data[k + 1] = c[1]; data[k + 2] = c[2]; data[k + 3] = 255;
+  }
+  return data;
+}
+
+const hex = rgb => '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join('');
+
+return { ITA_GROUPS, SAMPLE_FACES, averageLab, bleach, compare, deltaE2000, hex, ita, itaGroup, labToRgb, lightnessDiff, rgbToLab, sampleImage, skinLike };
+})();
+// ---- app.mjs ----
+const { averageLab, compare, lightnessDiff, labToRgb, hex, sampleImage, SAMPLE_FACES } = __core;
+
+const $ = id => document.getElementById(id);
+const MAX_W = 640, MAX_NOKTA = 6;
+
+const durum = {
+  A: null, B: null,           // { data, w, h } — çizilmemiş temiz piksel verisi
+  oranA: 0, oranB: 0,
+  noktalar: [],               // { x, y } (0-1 arası)
+  r: 6,
+  fark: null,
+};
+
+// ---------- Resim yükleme ----------
+function resmiOku(dosya) {
+  return new Promise((ok, hata) => {
+    const url = URL.createObjectURL(dosya);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); ok(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); hata(new Error('Bu dosyayı resim olarak açamadım.')); };
+    img.src = url;
+  });
+}
+
+// Resmi istenen boyuta çizip piksellerini alır
+function pikseller(kaynak, w, h) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(kaynak, 0, 0, w, h);
+  return g.getImageData(0, 0, w, h).data;
+}
+
+async function yukle(hangi, dosya) {
+  if (!dosya || !dosya.type.startsWith('image/')) return;
+  try {
+    const img = await resmiOku(dosya);
+    durum['img' + hangi] = img;
+    durum['oran' + hangi] = img.naturalWidth / img.naturalHeight;
+    boyutla();
+  } catch (e) { uyar(e.message); }
+}
+
+// "Önce" resmi boyutu belirler; "Sonra" aynı boyuta getirilir ki aynı nokta karşılaştırılsın.
+function boyutla() {
+  const a = durum.imgA, b = durum.imgB;
+  const ana = a || b;
+  if (!ana) return;
+  const s = Math.min(1, MAX_W / ana.naturalWidth);
+  const w = Math.max(1, Math.round(ana.naturalWidth * s)), h = Math.max(1, Math.round(ana.naturalHeight * s));
+  durum.A = a ? { data: pikseller(a, w, h), w, h } : null;
+  durum.B = b ? { data: pikseller(b, w, h), w, h } : null;
+  hesapla();
+}
+
+function uyar(yazi) {
+  $('uyari').hidden = !yazi;
+  $('uyari').textContent = yazi || '';
+}
+
+// ---------- Çizim ----------
+function ciz(hangi) {
+  const r = durum[hangi], c = $('tuval' + hangi), kutu = $('kutu' + hangi);
+  kutu.querySelector('.bos').hidden = !!r;
+  if (!r) { c.width = 0; c.height = 0; return; }
+  c.width = r.w; c.height = r.h;
+  const g = c.getContext('2d');
+  g.putImageData(new ImageData(new Uint8ClampedArray(r.data), r.w, r.h), 0, 0);
+  isaretle(g, r.w, r.h);
+}
+
+function isaretle(g, w, h) {
+  const r = durum.r;
+  const yazi = Math.max(12, Math.round(w / 32));
+  durum.noktalar.forEach((n, i) => {
+    const x = n.x * w, y = n.y * h;
+    g.lineWidth = 2;
+    g.strokeStyle = '#000'; g.strokeRect(x - r - 1.5, y - r - 1.5, 2 * r + 3, 2 * r + 3);
+    g.strokeStyle = '#ffcf3a'; g.strokeRect(x - r - 0.5, y - r - 0.5, 2 * r + 1, 2 * r + 1);
+    g.font = `800 ${yazi}px Rubik, sans-serif`;
+    g.fillStyle = '#ffcf3a'; g.strokeStyle = '#000'; g.lineWidth = 3;
+    g.strokeText(String(i + 1), x + r + 4, y - r);
+    g.fillText(String(i + 1), x + r + 4, y - r);
+  });
+}
+
+function haritaCiz() {
+  const c = $('harita'), A = durum.A, f = durum.fark;
+  const goster = $('haritaAc').checked && f && A;
+  c.hidden = !goster;
+  $('tuvalB').hidden = !!goster;
+  if (!goster) return;
+  c.width = A.w; c.height = A.h;
+  const g = c.getContext('2d');
+  const out = new ImageData(A.w, A.h);
+  for (let p = 0; p < A.w * A.h; p++) {
+    const k = p * 4, d = f.dL[p];
+    const gri = (A.data[k] * 0.3 + A.data[k + 1] * 0.59 + A.data[k + 2] * 0.11) * 0.35;
+    const t = Math.min(1, Math.abs(d) / 25);
+    const hedef = d > 0 ? [255, 207, 58] : [95, 215, 255];
+    for (let j = 0; j < 3; j++) out.data[k + j] = Math.round(gri * (1 - t) + hedef[j] * t);
+    out.data[k + 3] = 255;
+  }
+  g.putImageData(out, 0, 0);
+  isaretle(g, A.w, A.h);
+}
+
+// ---------- Hesap ve sonuç ----------
+function hesapla() {
+  const { A, B } = durum;
+  const fark = A && B && Math.abs(durum.oranA - durum.oranB) / durum.oranA > 0.03;
+  uyar(fark ? 'İki resmin en-boy oranı farklı. "Sonra" resmini "Önce" boyutuna uydurdum; kırpılmışsa noktalar kayabilir.' : '');
+  durum.fark = A && B ? lightnessDiff(A.data, B.data, A.w, A.h) : null;
+  ciz('A'); ciz('B'); haritaCiz();
+  genelYaz(); noktalariYaz();
+}
+
+const sayi = (x, n = 1) => x.toLocaleString('tr-TR', { minimumFractionDigits: n, maximumFractionDigits: n });
+const isaretli = x => (x > 0 ? '+' : x < 0 ? '−' : '') + sayi(Math.abs(x));
+
+function genelYaz() {
+  const k = $('genel'), f = durum.fark;
+  if (!f) {
+    k.innerHTML = `<h2>Bütün resim</h2><p class="sessiz">${durum.A || durum.B ? 'Diğer resmi de koyunca' : 'İki resmi koyunca'} burada genel fark çıkacak.</p>`;
+    return;
+  }
+  const a = f.acikOran * 100, d = f.koyuOran * 100;
+  const yorum = a >= 10 && a > d * 2 ? 'Resmin bir bölümü belirgin şekilde açılmış.'
+    : d >= 10 && d > a * 2 ? 'Resmin bir bölümü belirgin şekilde koyulaşmış.'
+    : a + d < 3 ? 'Açıklıkta büyük bir değişiklik yok.' : 'Bazı yerler açılmış, bazı yerler koyulaşmış.';
+  k.innerHTML = `<h2>Bütün resim</h2>
+    <div class="buyuk">${isaretli(f.ortalama)} <small style="font-size:15px;font-weight:400">ortalama açıklık</small></div>
+    <div class="cubuk"><i class="acik" style="width:${a}%"></i><i class="koyu" style="width:${d}%"></i></div>
+    <div class="lejant"><span><b style="background:var(--gold)"></b>%${sayi(a, 0)} açılmış</span><span><b style="background:var(--teal)"></b>%${sayi(d, 0)} koyulaşmış</span><span>(5 birimden fazla)</span></div>
+    <p class="sessiz" style="margin-top:8px">${yorum} Ortalama, değişmeyen arka planla karışır; yüzler için noktalara bak.</p>`;
+}
+
+function noktalariYaz() {
+  const ol = $('noktalar');
+  $('noktaBos').hidden = durum.noktalar.length > 0;
+  ol.innerHTML = '';
+  durum.noktalar.forEach((n, i) => {
+    const li = document.createElement('li');
+    const olc = r => r && averageLab(r.data, r.w, r.h, n.x * r.w, n.y * r.h, durum.r);
+    const la = olc(durum.A), lb = olc(durum.B);
+    const renk = lab => lab ? `<span class="renk" style="background:${hex(labToRgb(lab))}"></span>` : '<span class="renk" style="background:#000"></span>';
+    let bilgi = '<span class="sessiz">İki resim de gerekli.</span>', etiket = '';
+    if (la && lb) {
+      const c = compare(la, lb);
+      etiket = `<span class="etiket ${c.seviye}">ΔE ${sayi(c.dE)}</span>`;
+      const grup = !c.ten ? 'cilt rengine benzemiyor, ten açısını göstermiyorum' : c.grupKaydi === 0 ? `ten grubu aynı (${c.grupOnce})`
+        : `ten grubu <b>${c.grupOnce} → ${c.grupSonra}</b>`;
+      bilgi = `<span class="yazi ${c.seviye}">${c.yazi}</span>${c.yonler.length ? ': ' + c.yonler.join(', ') : ''}.
+        <div class="sayilar">L ${sayi(la[0])} → ${sayi(lb[0])} · ${c.ten ? `ten açısı ${sayi(c.itaOnce, 0)}° → ${sayi(c.itaSonra, 0)}° · ` : ''}${grup}</div>`;
+    }
+    li.innerHTML = `<span class="no">${i + 1}</span>
+      <span class="ornekler">${renk(la)}<span class="ok">→</span>${renk(lb)} ${etiket}</span>
+      <button class="sil" title="Noktayı sil" aria-label="${i + 1}. noktayı sil">×</button>
+      <div class="bilgi">${bilgi}</div>`;
+    li.querySelector('.sil').onclick = () => { durum.noktalar.splice(i, 1); hesapla(); };
+    ol.append(li);
+  });
+}
+
+// ---------- Etkileşim ----------
+function tikla(e) {
+  const c = e.currentTarget;
+  if (!c.width) return;
+  const b = c.getBoundingClientRect();
+  const n = { x: (e.clientX - b.left) / b.width, y: (e.clientY - b.top) / b.height };
+  if (durum.noktalar.length >= MAX_NOKTA) durum.noktalar.shift();
+  durum.noktalar.push(n);
+  hesapla();
+}
+for (const id of ['tuvalA', 'tuvalB', 'harita']) $(id).addEventListener('click', tikla);
+
+for (const h of ['A', 'B']) {
+  $('dosya' + h).addEventListener('change', e => yukle(h, e.target.files[0]));
+  const kutu = $('kutu' + h);
+  kutu.addEventListener('dragover', e => { e.preventDefault(); kutu.classList.add('surukle'); });
+  kutu.addEventListener('dragleave', () => kutu.classList.remove('surukle'));
+  kutu.addEventListener('drop', e => { e.preventDefault(); kutu.classList.remove('surukle'); yukle(h, e.dataTransfer.files[0]); });
+}
+
+$('yaricap').addEventListener('input', e => {
+  durum.r = +e.target.value;
+  $('yaricapYazi').textContent = `${2 * durum.r + 1} px`;
+  hesapla();
+});
+$('haritaAc').addEventListener('change', haritaCiz);
+$('temizle').onclick = () => { durum.noktalar = []; hesapla(); };
+
+// Uydurma örnek: aynı çizim, ikincisinde yüzler beyazlatılmış
+$('ornek').onclick = () => {
+  const w = 560, h = 360;
+  const yap = duzenli => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').putImageData(new ImageData(sampleImage(w, h, duzenli), w, h), 0, 0); return c; };
+  const a = yap(false), b = yap(true);
+  a.naturalWidth = b.naturalWidth = w; a.naturalHeight = b.naturalHeight = h;
+  durum.imgA = a; durum.imgB = b; durum.oranA = durum.oranB = w / h;
+  durum.noktalar = SAMPLE_FACES.map(s => ({ x: s.x, y: s.y + 0.05 }));
+  boyutla();
+};
+
+const q = new URLSearchParams(location.search);
+if (q.has('ornek')) $('ornek').click();
+if (q.has('harita')) { $('haritaAc').checked = true; haritaCiz(); }
+hesapla();
+</script>
 </body>
 </html>
